@@ -1849,10 +1849,10 @@ geo.features.forEach(f=>{const ps=f.geometry.type==='MultiPolygon'?f.geometry.co
  el.addEventListener('input',render);el.addEventListener('change',render);render();
 })();
 </script><script>(()=>{'use strict';
-const storageKey='bojeong:v4:temporary-slide-edits:v1',toggle=document.getElementById('v26EditToggle'),bar=document.getElementById('v26EditBar'),status=document.getElementById('v26EditStatus');
+const storageKey='bojeong:v6:temporary-slide-edits:v1',toggle=document.getElementById('v26EditToggle'),bar=document.getElementById('v26EditBar'),status=document.getElementById('v26EditStatus');
 if(!toggle||!bar)return;
 let edits={},active=false;try{edits=JSON.parse(localStorage.getItem(storageKey)||'{}');if(!edits||typeof edits!=='object')edits={}}catch(_){edits={}}
-const targets=[];let remoteChanges={};const githubFile='presentation-v4/edits.json',githubApi='https://api.github.com/repos/kalmsong/bojeong/contents/'+githubFile;
+const targets=[];let remoteChanges={};const githubFile='presentation-v6/edits.json',githubApi='https://api.github.com/repos/kalmsong/bojeong/contents/'+githubFile;
 function decode64(content){const raw=atob(content.replace(/\\s/g,''));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
 function encode64(content){const bytes=new TextEncoder().encode(content);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw)}
 
@@ -1912,7 +1912,7 @@ document.getElementById('v33GithubSave').addEventListener('click',async()=>{
  }catch(e){status.textContent='오류: '+e.message;alert('GitHub에 반영하지 못했습니다.\\n'+e.message)}
  finally{button.disabled=false;button.textContent='GitHub에 반영'}
 });
-document.getElementById('v26EditExport').addEventListener('click',()=>{persist();const blob=new Blob([JSON.stringify({type:'bojeong-v4-edits',date:new Date().toISOString(),changes:edits},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bojeong-v4-임시문구수정.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+document.getElementById('v26EditExport').addEventListener('click',()=>{persist();const blob=new Blob([JSON.stringify({type:'bojeong-v4-edits',date:new Date().toISOString(),changes:edits},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bojeong-v6-임시문구수정.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 targets.forEach(el=>{
  el.addEventListener('input',()=>{if(!active)return;edits[el.dataset.v26EditKey]=sanitize(el.innerHTML);status.textContent='저장 전 변경';});
  el.addEventListener('blur',()=>{if(active)persist()});
