@@ -86,6 +86,18 @@ jobs:
               if(!t.includes(term))throw new Error('Missing text on page '+p+': '+term+' / '+t.slice(0,220));
             }
             console.log('PDF_VALIDATED',path,'slides',count,'jsErrors',errors.slice(0,5));
+            await page.evaluate(()=>{
+              for(const m of document.querySelectorAll('.stage > section.slide .slide-main')){
+                m.style.transform='';m.style.transformOrigin='';m.style.width='';m.style.maxWidth='';m.style.justifyContent='';
+              }
+            });
+            await page.addStyleTag({content:'@page{size:13.333333in 11in; margin:0}.stage > section.slide{height:11in!important;min-height:11in!important;max-height:11in!important}'});
+            const tall='exports/bojeong_presentation_v6_tall_review.pdf';
+            await page.pdf({path:tall,printBackground:true,preferCSSPageSize:true,scale:1,margin:{top:0,bottom:0,left:0,right:0}});
+            const tallInfo=execFileSync('pdfinfo',[tall],{encoding:'utf8'});
+            const tallPages=+(tallInfo.match(/^Pages:\s+(\d+)/m)||[])[1];
+            console.log('TALL_PAGES',tallPages);
+            if(tallPages!==28)throw new Error('Expected 28 tall review pages, got '+tallPages);
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
@@ -106,5 +118,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bojeong-v6-presentation-pdf
-          path: exports/bojeong_presentation_v6_28slides.pdf
+          path: exports/*.pdf
           if-no-files-found: warn
