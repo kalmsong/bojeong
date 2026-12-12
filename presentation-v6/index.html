@@ -76,6 +76,26 @@
 .v7-japan-bridge strong{font-size:clamp(13px,1.1cqw,17px);color:#22573b}
 .v7-japan-bridge span{font-size:clamp(11px,.94cqw,14px);line-height:1.4;color:#4a6354}
 .v7-japan-caution{font-size:clamp(10px,.88cqw,13px);line-height:1.42;color:#67776b}
+
+/* V8: make the relationship between K and the project ratio explicit */
+.v8-bridge .slide-main{justify-content:flex-start;gap:clamp(9px,1.05cqw,16px)}
+.v8-bridge .v8-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.7cqw,10px)}
+.v8-flow article{background:#f0f5f0;border:1px solid #d2ded4;min-width:0;min-height:112px;padding:clamp(10px,1.1cqw,15px);display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.v8-flow article:nth-child(4){background:#f7f3eb}
+.v8-flow article:last-child{background:#edf2f9;border-color:#afc4d6}
+.v8-flow small{font-size:clamp(10px,.84cqw,12px);font-weight:800;color:#507862}
+.v8-flow strong{font-size:clamp(14px,1.35cqw,19px);color:#244a34;letter-spacing:-.04em;line-height:1.23}
+.v8-flow p{font-size:clamp(10px,.92cqw,13px);color:#557064;line-height:1.4}
+.v8-bridge .v8-compare{display:grid;grid-template-columns:1fr 1.24fr;gap:clamp(10px,1.2cqw,17px)}
+.v8-bridge .v8-panel{border:1px solid #d4ded5;padding:clamp(12px,1.3cqw,18px);min-width:0}
+.v8-panel .v8-label{font-size:clamp(11px,.89cqw,13px);font-weight:850;color:var(--green)}
+.v8-panel .v8-equation{margin-top:10px;font-weight:850;color:var(--dark);font-size:clamp(16px,1.6cqw,23px);line-height:1.37}
+.v8-panel .v8-notes{margin-top:8px;color:#556a5d;font-size:clamp(11px,.95cqw,14px);line-height:1.5}
+.v8-results{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.v8-result{border:1px solid #cddccd;background:#f4f8f3;padding:clamp(9px,.9cqw,14px)}
+.v8-result b{display:block;font-size:clamp(14px,1.35cqw,20px);color:#28583d}
+.v8-result span{display:block;font-size:clamp(10px,.85cqw,13px);color:#556a5b;margin-top:4px}
+.v8-bridge .v8-conclusion{background:#e9f1ea;border-left:4px solid var(--green);padding:clamp(11px,1.2cqw,16px);font-size:clamp(12px,1.15cqw,16px);font-weight:760;color:var(--dark);line-height:1.45}
 </style><style>.official-zoom{display:none;position:fixed;inset:0;background:rgba(17,27,20,.92);z-index:500;align-items:center;justify-content:center;padding:45px 20px 20px}.official-zoom.open{display:flex}.official-zoom img{max-width:95vw;max-height:92vh;object-fit:contain;background:white}.official-zoom button{position:absolute;top:12px;right:20px;color:white;background:transparent;border:1px solid #ddd;padding:10px 18px;font-weight:800;cursor:pointer}@media(max-width:800px){.official-zoom{padding:55px 12px 12px}}</style><style>
 /* Section-specific editorial layouts for accessible explanation. */
 .edu-main{gap:clamp(10px,1.2cqw,18px)}
@@ -1554,7 +1574,38 @@ body.v26-edit-active .v26-edit-target:focus{outline:2px solid #286e4b;outline-of
  <div class="v5-thesis">예시: 종전자산 2억 원, 비례율 100%, 조합원 분양가 5억 원이라면 분담금은 3억 원이다.</div></div>
  <div class="slide-foot"><span>자료: <a href="https://kpaj.or.kr/_PR/view/?aidx=43600&amp;bidx=3936" target="_blank" rel="noopener">이용각·김준형(2024), 비례율 결정요인</a> · <a href="https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11290NTC202504180005/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-194%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf" target="_blank" rel="noopener">서울시 정비사업 고시자료</a></span><span class="slide-no">04</span></div></section>
 
-<section class="slide v7-policy-goal" id="v7-policy-goal" data-chapter="02 / 원리"><div class="slide-head"><div class="kicker">02 / 원리</div><h2>정책 목표 및 기대효과</h2><div class="subtitle">계획상 분양물량 확대에서 실제 주택공급까지의 정책 기대 경로</div></div><div class="slide-main"><div class="v7-goal-flow"><div><span>01 / 공급 계획</span><strong>분양 가능 물량 확대</strong><small>인센티브 보정에 따른 분양 가능 물량</small></div><div><span>02 / 수입</span><strong>분양수입 증가 여지</strong><small>추가 분양물량에 따른 수입 가능성</small></div><div><span>03 / 부담</span><strong>분담금 감소 가능성</strong><small>사업비와 분양수입을 반영한 추정</small></div><div><span>04 / 추진</span><strong>추진 여건 개선</strong><small>협의·시공계약 등의 추진 여건</small></div><div class="v7-goal-end"><span>05 / 목표</span><strong>주택공급 촉진</strong><small>착공·준공을 통한 실제 공급이 최종 목표</small></div></div><div class="v7-goal-emphasis"><b>정책 경로</b><span><strong>사업성 개선은 주택공급 확대를 위한 중간 수단이다.</strong> 계획 변경과 실제 착공·공급 실적은 별도로 확인한다.</span></div></div><div class="slide-foot"><span>출처: <a href="https://www.seoul.go.kr/news/news_report.do?nttNo=452930" target="_blank" rel="noopener">서울시 2026.02.25 보도자료, ‘원리 및 효과’ 표 ↗</a> · 실증 결과가 아닌 서울시 제시 정책 경로</span><span class="slide-no">05</span></div></section>
+
+<section class="slide v8-bridge" id="v7-policy-goal" data-chapter="02 / 사업성 계산" aria-label="보정계수가 비례율과 분담금에 미치는 간접효과">
+ <div class="slide-head">
+  <div class="kicker">02 / 사업성 계산 · 인과관계</div>
+  <h2>사업성 보정계수가 비례율에 미치는 영향</h2>
+  <div class="subtitle">보정계수는 비례율을 직접 높이지 않는다. 늘어난 분양수입에서 추가 사업비를 차감한 결과가 비례율에 반영된다.</div>
+ </div>
+ <div class="slide-main">
+  <div class="v8-flow">
+   <article><small>01 · 정책 수단</small><strong>사업성 보정계수 K</strong><p>허용 인센티브 보정</p></article>
+   <article><small>02 · 계획 변화</small><strong>허용용적률 증가</strong><p>건축 가능한 면적 확대</p></article>
+   <article><small>03 · 공급 여력</small><strong>일반분양 가능량 변화</strong><p>추가 분양수입의 가능성</p></article>
+   <article><small>04 · 사업수지</small><strong>추가 수입 − 추가 비용</strong><p>공사비·금융비도 함께 증가</p></article>
+   <article><small>05 · 권리와 부담</small><strong>비례율·분담금 변화</strong><p>개별 종전자산에 적용</p></article>
+  </div>
+  <div class="v8-compare">
+   <div class="v8-panel"><div class="v8-label">비례율 변화의 계산</div>
+    <div class="v8-equation">비례율 증감(%p) = (추가 수입 − 추가 비용) ÷ 종전자산총액 × 100</div>
+    <div class="v8-notes">종전자산총액을 고정하고, 다른 계획·평가 조건도 동일하게 둔 단순 비교다. 비용이 더 커지면 보정계수 적용에도 비례율이 낮아질 수 있다.</div>
+   </div>
+   <div class="v8-panel"><div class="v8-label">가상 사업수지 비교 · 단위 억 원</div>
+    <div class="v8-results">
+     <div class="v8-result"><b>K 적용 전 · 100%</b><span>(수입 1,000 − 비용 500) ÷ 종전자산 500</span></div>
+     <div class="v8-result"><b>K 적용 후 · 110%</b><span>(수입 1,080 − 비용 530) ÷ 종전자산 500</span></div>
+    </div>
+    <div class="v8-notes">추가 수입 80억 − 추가 비용 30억 = 잔여수지 +50억. 비례율 +10%p. 종전자산 2억 원 조합원은 권리가액 +2천만 원, 동일 분양가 가정 시 분담금 −2천만 원.</div>
+   </div>
+  </div>
+  <div class="v8-conclusion">보정계수의 효과는 ‘용적률 증가분’이 아니라 ‘추가 수입 − 추가 비용’과 조합원별 부담 변화로 검증해야 한다.</div>
+ </div>
+ <div class="slide-foot"><span>산식 근거: <a href="https://www.kpaj.or.kr/_PR/view/?aidx=43600&amp;bidx=3936" target="_blank" rel="noopener">이용각·김준형(2024), 비례율 결정요인</a> · <a href="https://news.seoul.go.kr/citybuild/archives/525626" target="_blank" rel="noopener">서울시 사업성 개선 세부기준</a> · 모든 비교값은 설명용 가상 수치</span><span class="slide-no">05</span></div>
+</section>
 <section class="slide v4-clean" id="v4-mechanism" data-chapter="02 / 원리" aria-label="허용용적률 보정 원리"><div class="slide-head"><div class="kicker">02 / 원리</div><h2>허용용적률 보정 원리</h2><div class="subtitle">기준 210% + (허용 인센티브 20%p × K 2.0) = 250% · 가상 계산</div></div><div class="slide-main v4-clear-main"><div class="v4-formula-hero"><div><small>기준용적률</small><strong>210%</strong></div><b>+</b><div><small>허용 인센티브</small><strong>20%</strong></div><b>×</b><div class="selected"><small>사업성 보정계수 K</small><strong>2.0</strong></div><b>=</b><div class="result"><small>허용용적률</small><strong>250%</strong></div></div><div class="v4-two-explain"><div><span>K=1.0</span><b>210% + 20% = 230%</b></div><div><span>K=2.0</span><b>210% + (20% × 2) = 250%</b></div></div><div class="v4-lesson"><strong>적용 범위</strong><span>K는 기준용적률 전체가 아니라 인정된 허용 인센티브에만 적용한다. 공공기여에 따른 상한용적률은 별도 산정한다.</span></div></div><div class="slide-foot"><span>서울시 「2030 도시·주거환경정비기본계획」·사업성 개선 세부기준 · 수치는 설명용 가상 계산</span><span class="slide-no">06</span></div></section>
 <section class="slide v4-clean" id="v4-legal" data-chapter="03 / 산정 기준" aria-label="제도 근거와 개별 사업 적용">
   <div class="slide-head"><div class="kicker">03 / 산정 기준</div><h2>제도 근거와 적용 절차</h2><div class="subtitle">법률이 계획 체계를 정하고, 서울시 기준이 K 산식을 정하며, 개별 정비계획에서 적용한다</div></div>
