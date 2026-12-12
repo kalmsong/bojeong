@@ -56,6 +56,26 @@
 .v5-essay .slide-foot span:first-child{max-width:92%;line-height:1.35}
 @media(max-width:720px){.v5-issue{padding:10px}.v5-issue p{font-size:11px}.v5-issues{gap:8px}.v5-panel{padding:10px}.v5-japan .v5-panel p{font-size:12px}.v5-problem,.v5-remedy{padding:9px}.v5-problem .v5-tag,.v5-remedy .v5-tag{min-width:43px}}
 
+
+/* Japanese legal vs optional floor increase, evidence-review diagram */
+.v7-japan .slide-main{justify-content:flex-start;gap:clamp(11px,1.25cqw,19px)}
+.v7-japan-lead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,1.5cqw,22px)}
+.v7-japan-lead .v7-step{border:1px solid var(--line);background:#f5f8f4;padding:clamp(12px,1.35cqw,20px);display:flex;flex-direction:column;gap:6px}
+.v7-japan-lead .v7-step small{font-weight:800;color:var(--green);font-size:clamp(11px,.92cqw,14px)}
+.v7-japan-lead .v7-step strong{font-size:clamp(16px,1.55cqw,23px);color:var(--dark);line-height:1.2}
+.v7-japan-lead .v7-arrow{font-size:clamp(24px,2.2cqw,32px);color:var(--green)}
+.v7-japan-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1cqw,15px)}
+.v7-japan-types article{border:1px solid #d1ded3;border-top:5px solid #64916e;padding:clamp(13px,1.45cqw,23px);background:#fff;display:flex;flex-direction:column;gap:8px}
+.v7-japan-types article:nth-child(2){border-top-color:#7395a7;background:#f7fafb}
+.v7-japan-types article:nth-child(3){border-top-color:#9d8fae;background:#faf9fb}
+.v7-japan-types small{font-size:clamp(10px,.88cqw,12px);font-weight:800;color:#687d6f}
+.v7-japan-types strong{font-size:clamp(16px,1.6cqw,23px);line-height:1.23;color:#203b2c}
+.v7-japan-types p{font-size:clamp(12px,1.04cqw,15px);line-height:1.48;color:#44584a}
+.v7-japan-bridge{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(8px,.9cqw,13px);background:#ecf2eb;padding:clamp(12px,1.35cqw,20px)}
+.v7-japan-bridge div{display:flex;flex-direction:column;gap:5px}
+.v7-japan-bridge strong{font-size:clamp(13px,1.1cqw,17px);color:#22573b}
+.v7-japan-bridge span{font-size:clamp(11px,.94cqw,14px);line-height:1.4;color:#4a6354}
+.v7-japan-caution{font-size:clamp(10px,.88cqw,13px);line-height:1.42;color:#67776b}
 </style><style>.official-zoom{display:none;position:fixed;inset:0;background:rgba(17,27,20,.92);z-index:500;align-items:center;justify-content:center;padding:45px 20px 20px}.official-zoom.open{display:flex}.official-zoom img{max-width:95vw;max-height:92vh;object-fit:contain;background:white}.official-zoom button{position:absolute;top:12px;right:20px;color:white;background:transparent;border:1px solid #ddd;padding:10px 18px;font-weight:800;cursor:pointer}@media(max-width:800px){.official-zoom{padding:55px 12px 12px}}</style><style>
 /* Section-specific editorial layouts for accessible explanation. */
 .edu-main{gap:clamp(10px,1.2cqw,18px)}
@@ -1752,17 +1772,26 @@ body.v26-edit-active .v26-edit-target:focus{outline:2px solid #286e4b;outline-of
  </div>
  <div class="v5-thesis">전체 비례율의 상승 ≠ 개인별 상대적 수익률의 개선 ≠ 동의가 성립하는 권리배분.</div></div>
  <div class="slide-foot"><span>자료: <a href="https://kpaj.or.kr/_PR/view/?aidx=43600&amp;bidx=3936" target="_blank" rel="noopener">이용각·김준형(2024), 비례율 결정요인</a> · <a href="https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11290NTC202504180005/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-194%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf" target="_blank" rel="noopener">석관4구역 공식 고시(2025)</a></span><span class="slide-no">24</span></div></section>
-<section class="slide v5-essay" id="v5-japan" data-chapter="08 / 재건축 실현성" aria-label="일본의 법정증상과 임의증상">
- <div class="slide-head"><div class="kicker">08 / 재건축 실현성 · 비교 제도</div><h2>일본 사례의 핵심은 ‘권리’와 ‘추가 취득’의 분리</h2><div class="subtitle">일본 제1종 시가지재개발의 권리변환 구조를 한국 관리처분에 직접 동일시하지 않는다.</div></div>
- <div class="slide-main v5-japan">
- <div class="v5-two">
-  <div class="v5-panel"><span class="v5-en">STATUTORY FLOOR INCREASE · 法定増床</span><strong>법정증상</strong><p>종전 권리에 대응하는 권리면적이 너무 작을 때, 과소면적 기준을 충족시키기 위한 법정 조정. 누구나 원하는 면적을 무상으로 받는 제도는 아니다.</p></div>
-  <div class="v5-panel"><span class="v5-en">VOLUNTARY FLOOR INCREASE · 任意増床</span><strong>임의증상</strong><p>기본 권리를 넘어서 희망에 따라 추가 면적을 확보하는 방식. 기존 권리와 구분해 추가 취득 비용·계약을 설명한다.</p></div>
+
+<section class="slide v5-essay v7-japan" id="v5-japan" data-chapter="08 / 재건축 실현성" aria-label="일본 법정증상과 임의증상 면적·권리 관계도">
+<div class="slide-head"><div class="kicker">08 / 재건축 실현성 · 일본 비교 제도</div><h2>기존 권리와 선택적 추가 취득을 구분한다</h2><div class="subtitle">일본의 권리변환·법정증상·임의증상 개념을 구별하고, 한국 재건축에 적용할 설명 원칙을 찾는다.</div></div>
+<div class="slide-main">
+ <div class="v7-japan-lead"><div class="v7-step"><small>종전 상태 · 평가 대상</small><strong>종전 토지·건축물의 권리</strong></div><span class="v7-arrow">→</span><div class="v7-step"><small>권리변환의 기본 구조</small><strong>권리면적(権利床) / 보류면적(保留床)</strong></div></div>
+ <div class="v7-japan-types">
+  <article><small>기본 출발점 · 権利床</small><strong>기존 권리의 가치</strong><p>권리변환에 따라 종전 자산에 상응하는 권리면적을 설정한다. 사업비 조달을 위한 보류면적은 별도의 개념이다.</p></article>
+  <article><small>법률상 조정 · 法定増床</small><strong>법정증상</strong><p>권리면적이 과소면적 기준 등에 미달하는 경우, 법령의 조건에 따라 보완하는 면적이다. 무조건 무상 확대되는 것은 아니다.</p></article>
+  <article><small>희망에 따른 취득 · 任意増床</small><strong>임의증상</strong><p>원래 권리 또는 필요한 조정 범위를 넘어 희망에 따라 추가 면적을 유상 취득하는 방식으로 설명된다.</p></article>
  </div>
- <div class="v5-thesis">국내 적용 제안: 기존 권리 인정 → 최소 거주여건의 조정 → 희망 평형 추가 취득을 분리해 공개.</div>
- <div class="v5-mini">비교 범위: 일본 「도시재개발법」 제79조 관련 시가지재개발 설명. 국내 재건축의 법률·평가·배정 체계와 동일한 제도가 아니며 제도 이식이 아니라 설명·배분 원칙의 참고다.</div>
+ <div class="v7-japan-bridge">
+  <div><strong>국내 제안 ①</strong><span>종전자산의 권리가액을 먼저 공개</span></div>
+  <div><strong>국내 제안 ②</strong><span>기본 주거 선택지와 배정 조건 설명</span></div>
+  <div><strong>국내 제안 ③</strong><span>84㎡ 등 희망 주택형 추가 비용 구분</span></div>
  </div>
- <div class="slide-foot"><span>자료: <a href="https://www.mlit.go.jp/toshi/city/sigaiti/toshi_urbanmainte_tk_000060.html" target="_blank" rel="noopener">일본 국토교통성·시가지재개발</a> · <a href="https://www.shinginza.com/db/01916.html" target="_blank" rel="noopener">법정증상/임의증상 해설·도시재개발법 제79조</a></span><span class="slide-no">25</span></div></section>
+ <div class="v7-japan-caution">※ 개념 비교용 다이어그램이며 면적 비례를 표현하지 않는다. 권리면적·보류면적과 법정증상·임의증상은 서로 다른 분류 축이다. 한국의 관리처분제도와 법적 구조가 같다는 뜻도 아니다.</div>
+</div>
+<div class="slide-foot"><span>근거 <a href="https://www.mlit.go.jp/toshi/city/sigaiti/toshi_urbanmainte_tk_000060.html" target="_blank" rel="noopener">일본 국토교통성·시가지재개발</a> · <a href="https://www.shinginza.com/db/01916.html" target="_blank" rel="noopener">도시재개발법 제79조·법정/임의증상 실무해설</a></span><span class="slide-no">25</span></div>
+</section>
+
 <section class="slide v5-essay" id="v5-remedies" data-chapter="08 / 재건축 실현성" aria-label="세 가지 문제에 대응하는 실현성 중심 개선">
  <div class="slide-head"><div class="kicker">08 / 재건축 실현성 · 개선방향</div><h2>문제마다 다른 처방이 필요하다</h2><div class="subtitle">제도를 늘리는 것이 아니라, 이미 사용되는 사업성 검토를 비교 가능하고 검증 가능하게 만든다.</div></div>
  <div class="slide-main">
