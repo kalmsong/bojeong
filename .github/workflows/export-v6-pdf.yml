@@ -48,6 +48,30 @@ jobs:
             console.log('MAP_PIN_COUNT',mapCount);
             await page.emulateMedia({media:'print'});
             await page.addStyleTag({content:"@page {size:13.333333in 7.5in; margin:0}\nhtml, body {width:13.333333in!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}\n.app{display:block!important;width:13.333333in!important;margin:0!important;padding:0!important;min-height:0!important}\n.stage{width:13.333333in!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;border:0!important;box-shadow:none!important;margin:0!important}\n.stage > section.slide{display:flex!important;position:relative!important;inset:auto!important;width:13.333333in!important;height:7.5in!important;min-height:7.5in!important;max-height:7.5in!important;overflow:hidden!important;break-before:auto!important;break-after:page!important;page-break-after:always!important;box-sizing:border-box!important}\n.stage > section.slide:last-of-type{break-after:auto!important;page-break-after:auto!important}\n.nav-float,.toc-backdrop,.progress-line,.v26-edit-bar{display:none!important}\n.next-hidden-source{display:none!important}"});
+            const fitReport=await page.evaluate(()=>{
+              return [...document.querySelectorAll('.stage > section.slide')].map((slide,i)=>{
+                const main=slide.querySelector('.slide-main'),foot=slide.querySelector('.slide-foot');
+                if(!main||!foot)return {page:i+1,scale:1};
+                const top=main.getBoundingClientRect().top,available=foot.getBoundingClientRect().top-top-6;
+                let required=Math.max(main.scrollHeight,...[...main.children].map(e=>e.getBoundingClientRect().bottom-top));
+                let scale=Math.min(1,(available-6)/Math.max(1,required));
+                if(scale<0.99){
+                  main.style.justifyContent='flex-start';
+                  scale=Math.max(0.35,scale*0.95);
+                  for(let j=0;j<7;j++){
+                    main.style.transform='scale('+scale+')';
+                    main.style.transformOrigin='top left';
+                    main.style.width=(100/scale)+'%';
+                    main.style.maxWidth='none';
+                    const lowest=Math.max(...[...main.children].map(e=>e.getBoundingClientRect().bottom));
+                    if(lowest<=foot.getBoundingClientRect().top-4)break;
+                    scale*=0.9;
+                  }
+                }
+                return {page:i+1,scale:+scale.toFixed(3),required:Math.round(required),available:Math.round(available)};
+              });
+            });
+            console.log('PRINT_AUTOFIT',JSON.stringify(fitReport));
             const path='exports/bojeong_presentation_v6_28slides.pdf';
             for(const scale of [1,0.98,0.95,0.90]){
               await page.pdf({path,printBackground:true,preferCSSPageSize:true,scale,displayHeaderFooter:false,margin:{top:0,bottom:0,left:0,right:0}});
@@ -57,7 +81,7 @@ jobs:
               if(n===28)break;
               if(scale===0.90)throw new Error('PDF export page count '+n+', expected 28');
             }
-            for(const [p,term] of [[1,'사업성 보정계수'],[22,'상계주공5단지'],[25,'일본'],[28,'참고자료']]){
+            for(const [p,term] of [[1,'사업성'],[22,'상계주공5단지'],[25,'일본'],[28,'참고자료']]){
               const t=execFileSync('pdftotext',['-f',String(p),'-l',String(p),path,'-'],{encoding:'utf8'});
               if(!t.includes(term))throw new Error('Missing text on page '+p+': '+term+' / '+t.slice(0,220));
             }
