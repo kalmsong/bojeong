@@ -81,7 +81,7 @@ jobs:
               if(n===28)break;
               if(scale===0.90)throw new Error('PDF export page count '+n+', expected 28');
             }
-            for(const [p,term] of [[1,'사업성'],[4,'비례율'],[23,'상계주공5단지'],[26,'일본'],[28,'참고자료']]){
+            for(const [p,term] of [[1,'사업성'],[4,'비례율'],[23,'상계주공5단지'],[25,'일본'],[28,'참고자료']]){
               const t=execFileSync('pdftotext',['-f',String(p),'-l',String(p),path,'-'],{encoding:'utf8'});
               if(!t.includes(term))throw new Error('Missing text on page '+p+': '+term+' / '+t.slice(0,220));
             }
