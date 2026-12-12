@@ -1,0 +1,86 @@
+name: Export V6 presentation PDF
+on:
+  push:
+    paths:
+      - '.github/workflows/export-v6-pdf.yml'
+      - 'presentation-v6/index.html'
+      - 'presentation-v6/seoul-districts.geojson'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser and Korean fonts
+        run: |
+          npm install --no-save playwright@1.56.0
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-nanum fonts-noto-cjk poppler-utils
+          fc-cache -f
+      - name: Render 28 slides as a 16:9 PDF
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/bojeong-server.log 2>&1 &
+          mkdir -p exports
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const {execFileSync}=require('child_process');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+            const errors=[];
+            page.on('pageerror',e=>errors.push(String(e)));
+            await page.goto('http://127.0.0.1:8123/presentation-v6/index.html',{waitUntil:'domcontentloaded'});
+            await page.waitForTimeout(1800);
+            const count=await page.locator('.stage > section.slide').count();
+            if(count!==28)throw new Error('Expected 28 slides, got '+count);
+            const seq=await page.locator('.stage > section.slide').evaluateAll(xs=>xs.map((x,i)=>x.querySelector('.slide-no')?.textContent?.trim()||''));
+            if(seq.some((n,i)=>Number(n)!==i+1))throw new Error('Slide page numbers incorrect: '+JSON.stringify(seq));
+            const mapCount=await page.locator('#v4Sites .v4-map-pin').count();
+            console.log('MAP_PIN_COUNT',mapCount);
+            await page.emulateMedia({media:'print'});
+            await page.addStyleTag({content:"@page {size:13.333333in 7.5in; margin:0}\nhtml, body {width:13.333333in!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}\n.app{display:block!important;width:13.333333in!important;margin:0!important;padding:0!important;min-height:0!important}\n.stage{width:13.333333in!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;border:0!important;box-shadow:none!important;margin:0!important}\n.stage > section.slide{display:flex!important;position:relative!important;inset:auto!important;width:13.333333in!important;height:7.5in!important;min-height:7.5in!important;max-height:7.5in!important;overflow:hidden!important;break-before:auto!important;break-after:page!important;page-break-after:always!important;box-sizing:border-box!important}\n.stage > section.slide:last-of-type{break-after:auto!important;page-break-after:auto!important}\n.nav-float,.toc-backdrop,.progress-line,.v26-edit-bar{display:none!important}\n.next-hidden-source{display:none!important}"});
+            const path='exports/bojeong_presentation_v6_28slides.pdf';
+            for(const scale of [1,0.98,0.95,0.90]){
+              await page.pdf({path,printBackground:true,preferCSSPageSize:true,scale,displayHeaderFooter:false,margin:{top:0,bottom:0,left:0,right:0}});
+              const info=execFileSync('pdfinfo',[path],{encoding:'utf8'});
+              const n=+(info.match(/^Pages:\s+(\d+)/m)||[])[1];
+              console.log('PDF_PAGE_COUNT',scale,n);
+              if(n===28)break;
+              if(scale===0.90)throw new Error('PDF export page count '+n+', expected 28');
+            }
+            for(const [p,term] of [[1,'사업성 보정계수'],[22,'상계주공5단지'],[25,'일본'],[28,'참고자료']]){
+              const t=execFileSync('pdftotext',['-f',String(p),'-l',String(p),path,'-'],{encoding:'utf8'});
+              if(!t.includes(term))throw new Error('Missing text on page '+p+': '+term+' / '+t.slice(0,220));
+            }
+            console.log('PDF_VALIDATED',path,'slides',count,'jsErrors',errors.slice(0,5));
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Commit final PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exports/bojeong_presentation_v6_28slides.pdf
+          if git diff --cached --quiet; then
+            echo "PDF unchanged"
+          else
+            git commit -m "Export verified V6 presentation as 28-page PDF"
+            git pull --rebase
+            git push
+          fi
+      - name: Upload PDF artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bojeong-v6-presentation-pdf
+          path: exports/bojeong_presentation_v6_28slides.pdf
+          if-no-files-found: warn
