@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - '.github/workflows/pack-bojeong-v6.yml'
+      - 'presentation-v6/index.html'
+      - 'essay/2026-12_사업성보정계수_에세이_검증수정본.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +17,7 @@ jobs:
         run: |
           test -s presentation-v6/index.html
           test -s presentation-v6/seoul-districts.geojson
+          test -s essay/2026-12_사업성보정계수_에세이_검증수정본.md
           python3 - <<'PY'
           from pathlib import Path
           src=Path('presentation-v6/index.html').read_text()
@@ -23,6 +26,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: bojeong-v6-source
-          path: presentation-v6/
+          path: |
+            presentation-v6/
+            essay/2026-12_사업성보정계수_에세이_검증수정본.md
           if-no-files-found: error
           retention-days: 2
