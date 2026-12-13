@@ -1,0 +1,28 @@
+name: Package Bojeong V6 presentation source
+on:
+  push:
+    paths:
+      - '.github/workflows/pack-bojeong-v6.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify contents
+        run: |
+          test -s presentation-v6/index.html
+          test -s presentation-v6/seoul-districts.geojson
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('presentation-v6/index.html').read_text()
+          print('HTML chars',len(src),'section count',src.count('class="slide '))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bojeong-v6-source
+          path: presentation-v6/
+          if-no-files-found: error
+          retention-days: 2
