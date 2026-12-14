@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/pack-bojeong-v6.yml'
       - 'presentation-v6/index.html'
+      - 'presentation-v6/assets/**'
       - 'essay/2026-12_사업성보정계수_에세이_검증수정본.md'
   workflow_dispatch:
 permissions:
@@ -22,6 +23,7 @@ jobs:
           from pathlib import Path
           src=Path('presentation-v6/index.html').read_text()
           print('HTML chars',len(src),'section count',src.count('class="slide '))
+          print('MAP asset bytes',Path('presentation-v6/assets/regions_57_20260225.jpg').stat().st_size)
           PY
       - uses: actions/upload-artifact@v4
         with:
