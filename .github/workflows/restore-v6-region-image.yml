@@ -1,0 +1,68 @@
+name: Restore 57-site distribution image for V6
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-v6-region-image.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify original Seoul city infographic
+        run: |
+          mkdir -p presentation-v6/assets
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          import imghdr
+          url='https://img.khan.co.kr/news/2026/02/25/news-p.v1.20260225.40c8f34c7d4b4cf3aeea4f3cd1630cf5.jpg'
+          dest=Path('presentation-v6/assets/regions_57_20260225.jpg')
+          headers=[
+            {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36','Referer':'https://www.khan.co.kr/'},
+            {'User-Agent':'Mozilla/5.0','Referer':'https://www.khan.co.kr/article/202602251115011'},
+            {'User-Agent':'Mozilla/5.0'}
+          ]
+          for h in headers:
+            try:
+              with urlopen(Request(url,headers=h),timeout=25) as f:
+                data=f.read()
+              typ=imghdr.what(None,data)
+              print('response length',len(data),'format',typ)
+              if typ in ('jpeg','png','webp') and len(data)>25000:
+                dest.write_bytes(data)
+                break
+            except Exception as e:print('DOWNLOAD_ERROR',repr(e))
+          if not dest.is_file():
+            raise RuntimeError('Official map image not retrieved; do not publish empty image')
+          print('IMAGE_READY',dest,len(dest.read_bytes()))
+          PY
+      - name: Embed stable local image reference
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('presentation-v6/index.html')
+          s=p.read_text(encoding='utf-8')
+          external='src="https://img.khan.co.kr/news/2026/02/25/news-p.v1.20260225.40c8f34c7d4b4cf3aeea4f3cd1630cf5.jpg"'
+          internal='src="./assets/regions_57_20260225.jpg"'
+          if external not in s and internal not in s:raise RuntimeError('Image source missing')
+          s=s.replace(external,internal)
+          p.write_text(s,encoding='utf-8')
+          assert 'id="v4-regions"' in s and internal in s
+          PY
+      - name: Commit corrected source and original image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presentation-v6/index.html presentation-v6/assets/regions_57_20260225.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore local official 57-site district infographic on slide 17"
+            git pull --rebase
+            git push
+          fi
