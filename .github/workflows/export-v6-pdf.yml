@@ -1,10 +1,6 @@
 name: Export V6 presentation PDF
+# Legacy CSS-print export is manual-only; current linked PDF uses screenshot rendering.
 on:
-  push:
-    paths:
-      - '.github/workflows/export-v6-pdf.yml'
-      - 'presentation-v6/index.html'
-      - 'presentation-v6/seoul-districts.geojson'
   workflow_dispatch:
 
 permissions:
