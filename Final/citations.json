@@ -84,9 +84,9 @@
       "url": "https://cleanup.seoul.go.kr"
     },
     "sangbong": {
-      "short": "서울특별시(2025), 「상봉13구역 정비계획 결정 고시」",
-      "full": "서울특별시(2025), 「상봉13구역 정비계획 결정 고시」, 서울시 도시계획 관련 고시.",
-      "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11260NTC202504010005/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-194%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf"
+      "short": "서울특별시(2025), 「상봉13구역 정비계획 결정 고시」, 제2025-151호",
+      "full": "서울특별시(2025.3.27), 「상봉13구역 주택정비형 재개발사업 정비계획 결정 및 정비구역 지정 고시」, 서울특별시고시 제2025-151호.",
+      "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11260NTC202504010005/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-151%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf"
     },
     "nowon": {
       "short": "노원구(2025), 「상계주공5단지 정비계획 변경 고시」",
@@ -119,8 +119,8 @@
       "url": "https://www.yna.co.kr/view/AKR20240327018852004"
     },
     "small": {
-      "short": "서울특별시(2026), 모아주택 심의 결과 관련 자료",
-      "full": "서울특별시(2026.10), 모아주택 정비사업 계획 변경 및 임대주택 구성 관련 발표.",
+      "short": "한국CM협회(2026), 「서울시, 면목·사당 모아주택 사업성 개선」",
+      "full": "한국CM협회(2026.10.26), 「서울시, 면목·사당 모아주택 사업성 개선하여 2,121세대 2027년 착공 추진」, 국내외소식.",
       "url": "https://www.cmak.or.kr/board/news_domestic/11759?page=1"
     },
     "smallLaw": {
