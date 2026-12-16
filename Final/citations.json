@@ -1,0 +1,280 @@
+{
+  "format": "저자·기관(발행연도), 「자료명」, 발행처/학술지; 원문 링크",
+  "course": "토지이용계획",
+  "deck": "Final",
+  "catalog": {
+    "guideline": {
+      "short": "서울특별시(2024), 「정비사업 사업성 개선방안 세부기준」",
+      "full": "서울특별시(2024.10.7), 「정비사업 사업성 개선방안 세부기준(사업성 보정계수·현황용적률 인정)」.",
+      "url": "https://news.seoul.go.kr/citybuild/archives/525626"
+    },
+    "plan": {
+      "short": "서울특별시(2024), 「2030 도시·주거환경정비기본계획」",
+      "full": "서울특별시(2024), 『2030 서울특별시 도시·주거환경정비기본계획: 주거환경정비사업 부문』.",
+      "url": "https://news.seoul.go.kr/citybuild/archives/525547"
+    },
+    "city2026": {
+      "short": "서울특별시(2026), 「사업성 보정계수 적용 57곳 발표」",
+      "full": "서울특별시(2026.2.25), 「답 없던 사업성, 보정계수로 풀었다…1년 만에 57곳 정비사업 물꼬」, 보도자료.",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=452930"
+    },
+    "cost": {
+      "short": "이지혜(2026), 「2026년 12월 월간건설시장동향」",
+      "full": "이지혜(2026), 『2026년 12월 월간건설시장동향』, 한국건설산업연구원.",
+      "url": "https://www.cerik.re.kr/material/prospect/3158"
+    },
+    "agr": {
+      "short": "이용각·김준형(2024), 「주택정비사업 비례율의 결정요인」",
+      "full": "이용각·김준형(2024), 「주택정비사업 비례율의 결정요인: 수리적 접근」, 『국토계획』, 59(7), 123–132.",
+      "url": "https://doi.org/10.17208/jkpa.2024.12.59.7.123"
+    },
+    "kim": {
+      "short": "김천일(2026), 「정비사업에서 최적 용적률의 존재」",
+      "full": "김천일(2026), 「정비사업에서 최적 용적률의 존재: 비례율 극대화 조건의 시뮬레이션」, 『국토계획』, 61(5), 175–193.",
+      "url": "https://doi.org/10.17208/jkpa.2026.10.61.5.175"
+    },
+    "seok": {
+      "short": "서울특별시(2025), 「석관4구역 정비계획 결정 고시」",
+      "full": "서울특별시(2025.4.10), 「석관4구역 정비계획 결정 고시」, 서울특별시 고시 제2025-194호, 287·293–295쪽.",
+      "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11290NTC202504180005/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-194%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf"
+    },
+    "seokPress": {
+      "short": "서울특별시(2024), 「제13차 정비사업 수권분과위 심의결과」",
+      "full": "서울특별시(2024.12.17), 「제13차 도시계획위원회 신속통합기획 정비사업 등 수권분과위원회 개최결과」, 보도자료.",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=425090"
+    },
+    "guro": {
+      "short": "서울특별시(2024), 「제12차 정비사업 수권분과위 심의결과」",
+      "full": "서울특별시(2024.11.27), 「제12차 도시계획위원회 신속통합기획 정비사업 등 수권분과위원회 개최결과(2)」, 보도자료.",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=423877"
+    },
+    "avg": {
+      "short": "서울특별시(2026), 「2025년 평균 공시지가 공고」",
+      "full": "서울특별시(2026), 「2025년 서울특별시 평균 공시지가 공고」, 정비사업 정보몽땅.",
+      "url": "https://cleanup.seoul.go.kr/cleanup/bbs/vscr.do?bbs.bbsSn=11533&bbsClCode=200"
+    },
+    "law": {
+      "short": "국가법령정보센터, 「도시 및 주거환경정비법」",
+      "full": "대한민국, 「도시 및 주거환경정비법」, 국가법령정보센터.",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284065"
+    },
+    "city2024": {
+      "short": "서울특별시(2024), 「서울시 정비사업 추진현황」",
+      "full": "서울특별시(2024), 서울시 재개발·재건축 추진현황 관련 보도자료.",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=411920"
+    },
+    "city34": {
+      "short": "서울특별시의회(2026), 사업성 보정계수 적용 실적 자료",
+      "full": "서울특별시의회(2026), 사업성 보정계수 적용 실적 관련 의회 공개자료.",
+      "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069744.pdf?time=20260624194924"
+    },
+    "city494": {
+      "short": "서울특별시(2026), 정비사업 공정관리 대상 발표",
+      "full": "서울특별시(2026), 정비사업 공정관리 관련 보도자료.",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=457891"
+    },
+    "khan": {
+      "short": "경향신문(2026), 서울시 사업성 보정계수 분포도(서울시 제공)",
+      "full": "경향신문(2026.2.25), 사업성 보정계수 적용 57곳 관련 기사 및 서울시 제공 분포도.",
+      "url": "https://www.khan.co.kr/article/202602251115011/amp"
+    },
+    "site21": {
+      "short": "자체 조사(2026), 서울시 보정계수 적용 사업지 21곳 공개자료 재구성",
+      "full": "자체 조사(2026), 「사업성 보정계수 관련 21개 사업지의 위치·추진단계·계수」, 서울시 정보몽땅·개별 정비계획 자료 재구성.",
+      "url": "https://cleanup.seoul.go.kr"
+    },
+    "sangbong": {
+      "short": "서울특별시(2025), 「상봉13구역 정비계획 결정 고시」",
+      "full": "서울특별시(2025), 「상봉13구역 정비계획 결정 고시」, 서울시 도시계획 관련 고시.",
+      "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11260NTC202504010005/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-194%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf"
+    },
+    "nowon": {
+      "short": "노원구(2025), 「상계주공5단지 정비계획 변경 고시」",
+      "full": "노원구(2025.7.10), 「상계주공5단지 재건축 정비계획 변경」, 노원구 고시 제2025-72호.",
+      "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?mobile_yn=&seq=615717"
+    },
+    "council": {
+      "short": "서울특별시의회·한국정책학회(2024), 「신속통합기획 추진실태」",
+      "full": "서울특별시의회·한국정책학회(2024), 『서울시 재개발·재건축 신속통합기획 추진실태 및 개선방안』, 연구보고서, 67–70쪽.",
+      "url": "https://opengov.seoul.go.kr/research/32916533"
+    },
+    "herald": {
+      "short": "헤럴드경제(2026), 상계주공5단지 84㎡ 추정분담금 보도",
+      "full": "헤럴드경제(2026.5), 상계주공5단지 전용 84㎡ 선택 시 추정분담금 관련 기사.",
+      "url": "https://biz.heraldcorp.com/article/10742915"
+    },
+    "dailian": {
+      "short": "데일리안(2026), 상계주공5단지 시공계약 재체결 보도",
+      "full": "데일리안(2026), 상계주공5단지 시공계약 재체결 관련 기사.",
+      "url": "https://www.dailian.co.kr/news/view/1632118"
+    },
+    "hankyung": {
+      "short": "한국경제(2026), 상계주공5단지 분담금 경감 추정 보도",
+      "full": "한국경제(2026.2), 상계주공5단지 분담금 경감 추정 관련 기사.",
+      "url": "https://www.hankyung.com/article/2026022546861"
+    },
+    "density": {
+      "short": "연합뉴스(2024), 서울시 과밀 노후단지 149곳 통계",
+      "full": "연합뉴스(2024.3.27), 「서울 재개발·재건축 확 터준다…각종 규제 풀고 사업성 개선」, 서울시 통계 인용.",
+      "url": "https://www.yna.co.kr/view/AKR20240327018852004"
+    },
+    "small": {
+      "short": "서울특별시(2026), 모아주택 심의 결과 관련 자료",
+      "full": "서울특별시(2026.10), 모아주택 정비사업 계획 변경 및 임대주택 구성 관련 발표.",
+      "url": "https://www.cmak.or.kr/board/news_domestic/11759?page=1"
+    },
+    "smallLaw": {
+      "short": "서울특별시(2026), 「모아타운·모아주택 정책 연혁」",
+      "full": "서울특별시(2026), 「모아타운·모아주택 정책 및 주요 추진 경과」.",
+      "url": "https://news.seoul.go.kr/citybuild/moa-housing-town/policy/history"
+    },
+    "jpmlit": {
+      "short": "일본 국토교통성, 「시가지재개발사업」",
+      "full": "日本 国土交通省(연도 미상), 「市街地再開発事業」, 국토교통성 도시국.",
+      "url": "https://www.mlit.go.jp/toshi/city/sigaiti/toshi_urbanmainte_tk_000060.html"
+    },
+    "jplaw": {
+      "short": "일본 정부(1969), 「도시재개발법」 제79조",
+      "full": "日本政府(1969), 「都市再開発法」, 제79조, e-Gov 법령검색.",
+      "url": "https://laws.e-gov.go.jp/law/344AC0000000038"
+    },
+    "jporder": {
+      "short": "일본 정부(1969), 「도시재개발법 시행령」 제27조",
+      "full": "日本政府(1969), 「都市再開発法施行令」, 제27조, e-Gov 법령검색.",
+      "url": "https://laws.e-gov.go.jp/law/344CO0000000232"
+    },
+    "jpexplain": {
+      "short": "新銀座法律事務所(2020), 「再開発における増し床の求め方」",
+      "full": "新銀座法律事務所(2020.4.23), 「再開発における増し床の求め方: 都市再開発法79条」.",
+      "url": "https://www.shinginza.com/db/01916.html"
+    }
+  },
+  "pageRefs": [
+    [
+      "guideline",
+      "city2026"
+    ],
+    [
+      "guideline"
+    ],
+    [
+      "cost"
+    ],
+    [
+      "agr",
+      "seok"
+    ],
+    [
+      "guideline",
+      "agr"
+    ],
+    [
+      "guideline",
+      "plan"
+    ],
+    [
+      "law",
+      "plan",
+      "guideline"
+    ],
+    [
+      "guideline"
+    ],
+    [
+      "avg",
+      "guideline"
+    ],
+    [
+      "guideline"
+    ],
+    [
+      "guideline"
+    ],
+    [
+      "guideline"
+    ],
+    [
+      "seok",
+      "seokPress"
+    ],
+    [
+      "seok"
+    ],
+    [
+      "seok",
+      "agr"
+    ],
+    [
+      "city2024",
+      "city34",
+      "city494",
+      "city2026"
+    ],
+    [
+      "city2026",
+      "khan"
+    ],
+    [
+      "site21",
+      "city2026"
+    ],
+    [
+      "city2026",
+      "sangbong"
+    ],
+    [
+      "dailian",
+      "hankyung"
+    ],
+    [
+      "guideline",
+      "plan"
+    ],
+    [
+      "small",
+      "smallLaw"
+    ],
+    [
+      "council",
+      "nowon",
+      "herald"
+    ],
+    [
+      "cost",
+      "density",
+      "council"
+    ],
+    [
+      "jpmlit",
+      "jplaw",
+      "jpexplain"
+    ],
+    [
+      "jpmlit",
+      "jplaw",
+      "jporder"
+    ],
+    [
+      "jplaw",
+      "jporder",
+      "jpexplain"
+    ],
+    [
+      "agr",
+      "kim"
+    ],
+    [
+      "city2026",
+      "agr",
+      "kim"
+    ],
+    [
+      "city2026"
+    ],
+    [
+      "city2026",
+      "nowon"
+    ],
+    []
+  ]
+}
