@@ -1,0 +1,37 @@
+name: Package Final presentation sources
+on:
+  push:
+    paths:
+      - 'Final/**'
+      - '.github/workflows/pack-bojeong-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Final references, images, and slides
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          html=Path('Final/index.html').read_text(encoding='utf-8')
+          data=json.loads(Path('Final/citations.json').read_text(encoding='utf-8'))
+          assert len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b',html))==32
+          assert len(data['pageRefs'])==32
+          assert Path('presentation-v6/assets/regions_57_20260225.jpg').stat().st_size>25000
+          assert Path('presentation-v6/seoul-districts.geojson').exists()
+          print('Final deck and citation source verified')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bojeong-final-32
+          path: |
+            Final/
+            presentation-v6/seoul-districts.geojson
+            presentation-v6/edits.json
+            presentation-v6/assets/regions_57_20260225.jpg
+          if-no-files-found: error
+          retention-days: 3
